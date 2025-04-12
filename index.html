@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edge Compute Orchestrator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>Edge Compute Orchestrator</h1>
+      <p>Route global traffic across edge clusters using latency, capacity, and health-aware scoring.</p>
+
+      <label>
+        Global Request Rate
+        <input id="rate" type="range" min="60" max="2200" step="20" value="620" />
+        <span id="rateValue" class="value"></span>
+      </label>
+
+      <label>
+        Failure Probability
+        <input id="failure" type="range" min="0" max="0.08" step="0.001" value="0.012" />
+        <span id="failureValue" class="value"></span>
+      </label>
+
+      <label>
+        Autoscale Aggression
+        <input id="scale" type="range" min="0" max="1" step="0.05" value="0.55" />
+        <span id="scaleValue" class="value"></span>
+      </label>
+
+      <label>
+        Routing Policy
+        <select id="policy">
+          <option value="balanced">Latency + load balanced</option>
+          <option value="latency">Lowest latency only</option>
+          <option value="resilient">Health-prioritized</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button id="pause">Pause</button>
+        <button id="chaos">Trigger Chaos Event</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <article id="metrics" class="card"></article>
+    </section>
+
+    <section class="workspace">
+      <canvas id="map"></canvas>
+      <canvas id="timeline"></canvas>
+      <table id="regionTable"></table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
